@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="hi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#163e68"><title>AI PDF Mock Test</title>
+<style>
+:root{--blue:#1d568d;--navy:#163e68;--bg:#f3f6fa;--line:#dbe4ee;--muted:#64748b;--green:#18794e;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#172334;font:16px/1.5 system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{background:linear-gradient(120deg,#163e68,#2872ae);color:white;padding:22px 16px}header h1{font-size:23px;margin:0 0 4px}header p{margin:0;color:#e1edf8;font-size:14px}
+main{max-width:760px;margin:auto;padding:14px 12px 40px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 3px 14px #102b4b0a}
+h2{font-size:18px;margin:0 0 12px}label{display:block;font-weight:650;margin:12px 0 6px}input,select,button{font:inherit}input[type=file],select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.muted,.hint{color:var(--muted);font-size:13px}
+button{border:0;border-radius:11px;padding:12px 16px;background:var(--blue);color:white;font-weight:700;min-height:46px;cursor:pointer}button:disabled{opacity:.55}
+.secondary{background:#eaf1f8;color:var(--navy)}.actions{display:flex;gap:9px;margin-top:14px}.actions button{flex:1}
+.status{padding:11px;border-radius:10px;background:#edf4fb;color:var(--navy);font-size:14px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.hidden{display:none!important}.tag{display:inline-block;background:#eaf1f8;color:var(--navy);padding:3px 9px;border-radius:20px;font-size:12px}
+.topline{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px}.progress{height:8px;background:#e8edf3;border-radius:9px;margin:10px 0;overflow:hidden}.progress span{display:block;height:100%;background:#278353}
+.question{font-size:18px;font-weight:700;margin:15px 0}.option{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);padding:12px;border-radius:11px;margin:9px 0;cursor:pointer}.option input{margin-top:5px;accent-color:var(--blue)}.option.sel{background:#f0f6fc;border-color:var(--blue)}
+.resultline{padding:12px;background:#f2f7fb;border-radius:11px;margin:9px 0}.good{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
+.small{font-size:13px;color:var(--muted)}.explain{background:#f4f8f5;padding:12px;border-radius:10px;margin-top:10px;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
+@media(max-width:480px){header h1{font-size:21px}.grid{grid-template-columns:1fr}.card{padding:14px}.question{font-size:17px}}
+</style></head><body>
+<header><h1>🧠 AI PDF Mock Test Generator</h1><p>PDF समझे • प्रश्न बनाए • उत्तरों की स्वतंत्र जाँच करे</p></header>
+<main>
+<section class="card" id="setup">
+<h2>अपनी PDF से मॉक टेस्ट बनाएं</h2>
+<p class="muted">PDF सीधे AI को दी जाएगी। AI पहले प्रश्न बनाएगा और फिर अलग जाँच चरण में उत्तर/प्रमाण की पुष्टि करेगा।</p>
+<label for="pdf">PDF चुनें (अधिकतम 45 MB)</label><input id="pdf" type="file" accept="application/pdf">
+<div class="grid">
+<div><label for="count">प्रश्नों की संख्या</label><select id="count"><option>25</option><option>50</option><option>100</option></select></div>
+<div><label for="exam">परीक्षा</label><select id="exam"><option>RRB NTPC</option><option>RRB Group D</option><option>RRB Technician</option><option>RRB ALP</option><option>अन्य रेलवे परीक्षा</option></select></div>
+<div><label for="difficulty">कठिनाई</label><select id="difficulty"><option>मिश्रित</option><option>आसान</option><option>मध्यम</option><option>कठिन</option></select></div>
+<div><label for="duration">समय</label><select id="duration"><option value="30">30 मिनट</option><option value="45">45 मिनट</option><option value="60">60 मिनट</option><option value="90">90 मिनट</option></select></div>
+<div><label for="negative">नेगेटिव मार्किंग</label><select id="negative"><option value="1/3">1/3 अंक</option><option value="1/4">1/4 अंक</option><option value="0">नहीं</option></select></div>
+</div>
+<label for="language">भाषा</label><select id="language"><option value="Hindi">हिंदी</option><option value="English">English</option><option value="Hindi + English">हिंदी + English</option></select>
+<div class="actions"><button id="generate">AI से प्रश्न बनाएं और सत्यापित करें</button></div>
+<div id="status" class="status" aria-live="polite">PDF चुनें और बटन दबाएं। प्रक्रिया में कुछ समय लग सकता है।</div>
+<p class="hint">AI जाँच गलतियों का जोखिम घटाती है, लेकिन 100% शुद्धता की गारंटी नहीं देती। स्रोत-पृष्ठ और प्रमाण को मूल PDF से भी मिलाएं।</p>
+</section>
+<section class="card hidden" id="test">
+<div class="topline"><span id="qpos"></span><span id="clock">00:00</span></div><div class="progress"><span id="bar"></span></div>
+<div class="question" id="question"></div><div id="options"></div>
+<div class="actions"><button class="secondary" id="prev">पिछला</button><button id="next">अगला</button><button class="hidden" id="submit">सबमिट</button></div>
+</section>
+<section class="card hidden" id="result"><h2>आपका परिणाम</h2><div id="score" style="font-size:28px;font-weight:800;color:var(--navy)"></div><p id="stats" class="muted"></p><div id="review"></div><div class="actions"><button id="new">नया मॉक टेस्ट</button></div></section>
+<footer>AI द्वारा सत्यापित अभ्यास सामग्री • आधिकारिक परीक्षा प्रश्नपत्र नहीं</footer>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);let qs=[],answers={},pos=0,seconds=0,timer=null,negative='1/3';
+$('generate').onclick=async()=>{
+ const f=$('pdf').files[0];if(!f){$('status').textContent='पहले PDF चुनें।';return}
+ if(f.size>45*1024*1024){$('status').textContent='PDF 45 MB से छोटी रखें।';return}
+ const fd=new FormData();fd.append('pdf',f);fd.append('count',$('count').value);fd.append('exam',$('exam').value);fd.append('difficulty',$('difficulty').value);fd.append('language',$('language').value);fd.append('negative',$('negative').value);
+ $('generate').disabled=true;$('status').textContent='PDF AI को भेजी जा रही है…\nपहला चरण: टॉपिक और MCQ निर्माण।';
+ try{
+  const res=await fetch('/api/generate',{method:'POST',body:fd});
+  const data=await res.json();if(!res.ok)throw new Error(data.detail||'प्रश्न नहीं बन पाए।');
+  qs=data.questions;negative=data.negative;answers={};pos=0;seconds=Number($('duration').value)*60;
+  $('status').textContent=`${data.verified_count} प्रश्न सत्यापित हुए; ${data.rejected_count} प्रश्न प्रमाण न मिलने के कारण हटा दिए गए।\n${data.topic_summary||''}\n${data.notice||''}`;
+  $('setup').classList.add('hidden');$('result').classList.add('hidden');$('test').classList.remove('hidden');render();startClock();
+ }catch(e){$('status').textContent='समस्या: '+e.message}
+ finally{$('generate').disabled=false}
+};
+function render(){
+ const q=qs[pos];$('qpos').textContent=`प्रश्न ${pos+1} / ${qs.length}`;$('bar').style.width=((pos+1)/qs.length*100)+'%';$('question').textContent=q.question;$('options').innerHTML='';
+ q.options.forEach((v,i)=>{const l=document.createElement('label');l.className='option'+(answers[pos]===i?' sel':'');const r=document.createElement('input');r.type='radio';r.name='opt';r.checked=answers[pos]===i;r.onchange=()=>{answers[pos]=i;renderOptions()};const t=document.createElement('span');t.textContent=String.fromCharCode(65+i)+'. '+v;l.append(r,t);$('options').append(l)});
+ $('prev').disabled=pos===0;$('next').classList.toggle('hidden',pos===qs.length-1);$('submit').classList.toggle('hidden',pos!==qs.length-1);
+}
+function renderOptions(){[...$('options').children].forEach((l,i)=>{l.classList.toggle('sel',answers[pos]===i);l.querySelector('input').checked=answers[pos]===i})}
+$('prev').onclick=()=>{if(pos>0){pos--;render()}};$('next').onclick=()=>{if(pos<qs.length-1){pos++;render()}};$('submit').onclick=finish;
+function startClock(){clearInterval(timer);showClock();timer=setInterval(()=>{seconds--;showClock();if(seconds<=0)finish()},1000)}
+function showClock(){$('clock').textContent=`${Math.floor(seconds/60).toString().padStart(2,'0')}:${(seconds%60).toString().padStart(2,'0')}`}
+function finish(){
+ if(!qs.length || $('test').classList.contains('hidden'))return;
+ let attempted=0,correct=0,wrong=0,marks=0;
+ qs.forEach((q,i)=>{if(answers[i]!==undefined){attempted++;if(answers[i]===q.correct_index){correct++;marks+=1}else{wrong++;if(negative==='1/3')marks-=1/3;else if(negative==='1/4')marks-=1/4}}});
+ clearInterval(timer);$('test').classList.add('hidden');$('result').classList.remove('hidden');$('score').textContent=marks.toFixed(2)+' अंक';$('stats').textContent=`कुल ${qs.length} • हल ${attempted} • सही ${correct} • गलत ${wrong} • छोड़े ${qs.length-attempted}`;
+ $('review').innerHTML='';
+ qs.forEach((q,i)=>{const d=document.createElement('div');d.className='resultline';const h=document.createElement('b');h.textContent=`${i+1}. ${q.question}`;const a=document.createElement('p');a.className=answers[i]===q.correct_index?'good':'bad';a.textContent=`आपका उत्तर: ${answers[i]===undefined?'नहीं दिया':String.fromCharCode(65+answers[i])} | सही उत्तर: ${String.fromCharCode(65+q.correct_index)}. ${q.options[q.correct_index]}`;const e=document.createElement('p');e.textContent='व्याख्या: '+q.explanation;const s=document.createElement('p');s.className='small';s.textContent=`PDF पृष्ठ: ${q.source_page||'उल्लेख नहीं'} | प्रमाण: “${q.evidence_quote||'उपलब्ध नहीं'}”`;d.append(h,a,e,s);$('review').append(d)});
+}
+$('new').onclick=()=>{clearInterval(timer);qs=[];answers={};$('result').classList.add('hidden');$('test').classList.add('hidden');$('setup').classList.remove('hidden');$('status').textContent='नई PDF चुनें।';$('pdf').value=''};
+})();
+</script></body></html>
